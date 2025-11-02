@@ -47,7 +47,7 @@
     "eslint-plugin-unicorn": "8.0.2",
     "expect.js": "0.3.1",
     "jsdoc-to-markdown": "5.0.0",
-    "koa": "2.7.0",
+    "koa": "3.0.3",
     "mocha": "6.1.4",
     "nyc": "14.1.1",
     "should": "13.2.3",
