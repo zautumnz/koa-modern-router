@@ -26,7 +26,7 @@ Apply changes from <https://github.com/ZijianHe/koa-router/pull/492>
 
 ## 8.0.0
 
-- Forked to zacanger/koa-modern router
+- Forked to zautumnz/koa-modern router
 
 ## 7.4.0
 

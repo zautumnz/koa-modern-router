@@ -2,7 +2,7 @@
   "name": "koa-modern-router",
   "description": "DEPRECATED Router middleware for koa. Provides RESTful resource routing.",
   "version": "9.1.0",
-  "author": "Zac Anger <zac@zacanger.com>",
+  "author": "zautumnz",
   "license": "MIT",
   "main": "lib/router.js",
   "files": [
@@ -16,12 +16,12 @@
     "test:lint": "eslint -c .eslintrc.json lib/**/*.js test/**/*.js",
     "test:mocha": "NODE_ENV=test mocha test/**/*.js"
   },
-  "homepage": "https://github.com/zacanger/koa-modern-router#readme",
+  "homepage": "https://github.com/zautumnz/koa-modern-router#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zacanger/koa-modern-router.git"
+    "url": "https://github.com/zautumnz/koa-modern-router.git"
   },
-  "bugs": "https://github.com/zacanger/koa-modern-router/issues",
+  "bugs": "https://github.com/zautumnz/koa-modern-router/issues",
   "keywords": [
     "koa",
     "koa-router",
@@ -39,7 +39,6 @@
   "devDependencies": {
     "babel-eslint": "10.0.1",
     "eslint": "5.16.0",
-    "eslint-config-zacanger": "3.4.2",
     "eslint-plugin-babel": "5.3.0",
     "eslint-plugin-import": "2.17.2",
     "eslint-plugin-node": "9.0.1",

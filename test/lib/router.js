@@ -1196,7 +1196,7 @@ describe('Router', () => {
       app.use(router.routes())
       router
         .param('user', (id, ctx, next) => {
-          ctx.user = { name: 'zac' }
+          ctx.user = { name: 'me' }
           if (!id) {
             ctx.status = 404
             return
@@ -1212,7 +1212,7 @@ describe('Router', () => {
         .end((err, res) => {
           if (err) return done(err)
           res.should.have.property('body')
-          res.body.should.have.property('name', 'zac')
+          res.body.should.have.property('name', 'me')
           done()
         })
     })
@@ -1222,7 +1222,7 @@ describe('Router', () => {
       const router = new Router()
       router
         .param('user', (id, ctx, next) => {
-          ctx.user = { name: 'zac' }
+          ctx.user = { name: 'me' }
           if (ctx.ranFirst) {
             ctx.user.ordered = 'parameters'
           }
@@ -1254,7 +1254,7 @@ describe('Router', () => {
         .end((err, res) => {
           if (err) return done(err)
           res.should.have.property('body')
-          res.body.should.have.property('name', 'zac')
+          res.body.should.have.property('name', 'me')
           res.body.should.have.property('ordered', 'parameters')
           done()
         })

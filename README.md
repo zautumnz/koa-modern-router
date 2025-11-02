@@ -8,8 +8,6 @@ recommend using that instead.
 
 ----
 
-[![npm version](https://img.shields.io/npm/v/koa-modern-router.svg?style=flat)](https://npmjs.org/package/koa-modern-router) [![CircleCI](https://circleci.com/gh/zacanger/koa-modern-router.svg?style=svg)](https://circleci.com/gh/zacanger/koa-modern-router) [![Maintainability](https://api.codeclimate.com/v1/badges/829c8a19da29cb7999be/maintainability)](https://codeclimate.com/github/zacanger/koa-modern-router/maintainability) [![codecov](https://codecov.io/gh/zacanger/koa-modern-router/branch/master/graph/badge.svg)](https://codecov.io/gh/zacanger/koa-modern-router) [![Patreon](https://img.shields.io/badge/patreon-donate-yellow.svg)](https://www.patreon.com/zacanger) [![ko-fi](https://img.shields.io/badge/donate-KoFi-yellow.svg)](https://ko-fi.com/U7U2110VB)
-
 Simple and modern router middleware for [Koa](https://github.com/koajs/koa).
 Based on [koa-router](https://github.com/ZijianHe/koa-router).
 
@@ -39,7 +37,7 @@ npm i koa-modern-router
 ```
 
 ## API Reference
-  
+
 * [koa-modern-router](#module_koa-modern-router)
     * [Router](#exp_module_koa-modern-router--Router) ⏏
         * [new Router([opts])](#new_module_koa-modern-router--Router_new)
@@ -61,7 +59,7 @@ npm i koa-modern-router
 <a name="exp_module_koa-modern-router--Router"></a>
 
 ### Router ⏏
-**Kind**: Exported class  
+**Kind**: Exported class
 <a name="new_module_koa-modern-router--Router_new"></a>
 
 #### new Router([opts])
@@ -73,7 +71,7 @@ Create a new router.
 | [opts] | <code>Object</code> |  |
 | [opts.prefix] | <code>String</code> | prefix router paths |
 
-**Example**  
+**Example**
 Basic usage:
 
 ```javascript
@@ -158,7 +156,7 @@ router.get(
   },
   ctx => {
     console.log(ctx.user)
-    // => { id: 17, name: "Zac" }
+    // => { id: 17, name: "me" }
   }
 )
 ```
@@ -206,7 +204,7 @@ router.get('/:category/:title', (ctx, next) => {
 The [path-to-regexp](https://github.com/pillarjs/path-to-regexp) module is
 used to convert paths to regular expressions.
 
-**Kind**: instance property of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: instance property of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -219,7 +217,7 @@ used to convert paths to regular expressions.
 #### router.routes ⇒ <code>function</code>
 Returns router middleware which dispatches a route matching the request.
 
-**Kind**: instance property of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: instance property of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 <a name="module_koa-modern-router--Router+use"></a>
 
 #### router.use([path], middleware) ⇒ <code>Router</code>
@@ -229,15 +227,15 @@ Middleware run in the order they are defined by `.use()`. They are invoked
 sequentially, requests start at the first middleware and work their way
 "down" the middleware stack.
 
-**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 
 | Param | Type |
 | --- | --- |
-| [path] | <code>String</code> | 
-| middleware | <code>function</code> | 
-| [...] | <code>function</code> | 
+| [path] | <code>String</code> |
+| middleware | <code>function</code> |
+| [...] | <code>function</code> |
 
-**Example**  
+**Example**
 ```javascript
 // session middleware will run before authorize
 router
@@ -257,13 +255,13 @@ app.use(router.routes())
 #### router.prefix(prefix) ⇒ <code>Router</code>
 Set the path prefix for a Router instance that was already initialized.
 
-**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 
 | Param | Type |
 | --- | --- |
-| prefix | <code>String</code> | 
+| prefix | <code>String</code> |
 
-**Example**  
+**Example**
 ```javascript
 router.prefix('/things/:thing_id')
 ```
@@ -274,7 +272,7 @@ Returns separate middleware for responding to `OPTIONS` requests with
 an `Allow` header containing the allowed methods, as well as responding
 with `405 Method Not Allowed` and `501 Not Implemented` as appropriate.
 
-**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -283,7 +281,7 @@ with `405 Method Not Allowed` and `501 Not Implemented` as appropriate.
 | [options.notImplemented] | <code>function</code> | throw the returned value in place of the default NotImplemented error |
 | [options.methodNotAllowed] | <code>function</code> | throw the returned value in place of the default MethodNotAllowed error |
 
-**Example**  
+**Example**
 ```javascript
 const Koa = require('koa')
 const Router = require('koa-modern-router')
@@ -332,7 +330,7 @@ router.all('/login', (ctx) => {
 })
 ```
 
-**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -345,18 +343,18 @@ router.all('/login', (ctx) => {
 #### router.route(name) ⇒ <code>Layer</code> \| <code>false</code>
 Lookup route with given `name`.
 
-**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 
 | Param | Type |
 | --- | --- |
-| name | <code>String</code> | 
+| name | <code>String</code> |
 
 <a name="module_koa-modern-router--Router+url"></a>
 
 #### router.url(name, params, [options]) ⇒ <code>String</code> \| <code>Error</code>
 Generate URL for route. Takes a route name and map of named `params`.
 
-**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -365,7 +363,7 @@ Generate URL for route. Takes a route name and map of named `params`.
 | [options] | <code>Object</code> | options parameter |
 | [options.query] | <code>Object</code> \| <code>String</code> | query options |
 
-**Example**  
+**Example**
 ```javascript
 router.get('user', '/users/:id', (ctx, next) => {
   // ...
@@ -394,14 +392,14 @@ router.url('user', { id: 3 }, { query: "limit=1" })
 Run middleware for named route parameters. Useful for auto-loading or
 validation.
 
-**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: instance method of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 
 | Param | Type |
 | --- | --- |
-| param | <code>String</code> | 
-| middleware | <code>function</code> | 
+| param | <code>String</code> |
+| middleware | <code>function</code> |
 
-**Example**  
+**Example**
 ```javascript
 router
   .param('user', (id, ctx, next) => {
@@ -417,7 +415,7 @@ router
       ctx.body = friends
     })
   })
-  // /users/3 => {"id": 3, "name": "Zac"}
+  // /users/3 => {"id": 3, "name": "me"}
   // /users/3/friends => [{"id": 4, "name": "TJ"}]
 ```
 <a name="module_koa-modern-router--Router.url"></a>
@@ -425,14 +423,14 @@ router
 #### Router.url(path, params) ⇒ <code>String</code>
 Generate URL from url pattern and given `params`.
 
-**Kind**: static method of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: static method of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 
 | Param | Type | Description |
 | --- | --- | --- |
 | path | <code>String</code> | url pattern |
 | params | <code>Object</code> | url parameters |
 
-**Example**  
+**Example**
 ```javascript
 const url = Router.url('/users/:id', { id: 1 })
 // => "/users/1"
@@ -443,22 +441,12 @@ const url = Router.url('/users/:id', { id: 1 })
 Sort function for array of Layers. Will sort the layers with least specific first
 and most specific last
 
-**Kind**: inner method of [<code>Router</code>](#exp_module_koa-modern-router--Router)  
+**Kind**: inner method of [<code>Router</code>](#exp_module_koa-modern-router--Router)
 
 | Param | Type |
 | --- | --- |
-| a | <code>Layer</code> | 
-| b | <code>Layer</code> | 
-
-## Patreon Sponsors
-
-This project is sponsored on [Patreon](https://www.patreon.com/zacanger) by:
-
-* Keeley Hammond
-
-## Contributing
-
-Please submit all issues and pull requests to the [zacanger/koa-modern-router](http://github.com/zacanger/koa-modern-router) repository. See [CONTRIBUTING.md](./.github/CONTRIBUTING.md) for details.
+| a | <code>Layer</code> |
+| b | <code>Layer</code> |
 
 ## License
 
