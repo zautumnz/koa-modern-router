@@ -47,7 +47,7 @@
     "expect.js": "0.3.1",
     "jsdoc-to-markdown": "5.0.0",
     "koa": "2.7.0",
-    "mocha": "6.1.4",
+    "mocha": "6.2.3",
     "nyc": "14.1.1",
     "should": "13.2.3",
     "sortpack": "1.1.6",
